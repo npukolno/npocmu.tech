@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>npocmu.tech — MCP servers by eq</title>
+    <meta name="description" content="Local MCP servers that let a cloud agent work in a folder on your computer. One command to install.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@500;600;700;800&family=Unbounded:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+    <header class="hero">
+        <nav class="nav" aria-label="Sections">
+            <a href="#quick" class="nav-link">AWS Quick</a>
+            <a href="#viktor" class="nav-link">Viktor Code</a>
+            <a href="https://ocb2016.me" class="nav-link">eq</a>
+        </nav>
+        <h1 class="wordmark">npocmu</h1>
+        <p class="lede">Local MCP servers: a cloud agent gets files and a shell in <em>one folder</em> on your computer. One command to install.</p>
+        <div class="ctas">
+            <a href="#quick" class="cta">MCP for AWS Quick</a>
+            <a href="#viktor" class="cta ghost">MCP for Viktor Code</a>
+        </div>
+    </header>
+
+    <section class="block" id="quick" aria-labelledby="quick-title">
+        <h2 class="block-title" id="quick-title">MCP for AWS Quick</h2>
+        <p class="block-lede">quick-local connects an AWS Quick agent to a folder on your computer. You watch every call in a terminal window and can switch to approve-each-step or read-only.</p>
+
+        <div class="cmd" data-cmd>
+            <div class="cmd-tabs" role="tablist" aria-label="Operating system">
+                <button type="button" role="tab" class="cmd-tab" aria-selected="true" data-os="win">Windows</button>
+                <button type="button" role="tab" class="cmd-tab" aria-selected="false" data-os="nix">macOS · Linux</button>
+            </div>
+            <div class="cmd-line">
+                <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+                <code class="cmd-text" data-os="win">irm https://npocmu.tech/quick-local/install.ps1 | iex</code>
+                <code class="cmd-text" data-os="nix" hidden>curl -fsSL https://npocmu.tech/quick-local/install.sh | sh</code>
+                <button type="button" class="cmd-copy">Copy</button>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li><b>Run it in the folder the agent should work in.</b> It installs <code>uv</code> if needed and opens the quick-local window.</li>
+            <li><b>Press <kbd>c</kbd> to copy the endpoint.</b> A new address can take 1–2 minutes to start working.</li>
+            <li><b>In AWS Quick open Customize → Connectors → Create → Cloud connector → Model Context Protocol (MCP).</b> Paste the endpoint, keep Public network, choose No authentication.</li>
+        </ol>
+
+        <dl class="notes">
+            <div><dt>Next time</dt><dd><code>quick-local C:\projects\myapp</code>. Updates install themselves on start.</dd></div>
+            <div><dt>Modes</dt><dd>Press <kbd>m</kbd>: auto, ask before every write or command, read-only.</dd></div>
+            <div><dt>Limits</dt><dd>AWS Quick stops any call after 5 minutes. Long builds run as background jobs.</dd></div>
+            <div><dt>Keep it secret</dt><dd>The endpoint contains the access token. Anyone with it gets a shell in that folder.</dd></div>
+        </dl>
+    </section>
+
+    <section class="block" id="viktor" aria-labelledby="viktor-title">
+        <h2 class="block-title" id="viktor-title">MCP for Viktor Code</h2>
+        <p class="block-lede">viktor-local gives Viktor files and a shell in one folder on your computer. Same idea, plain log output.</p>
+
+        <div class="cmd" data-cmd>
+            <div class="cmd-tabs" role="tablist" aria-label="Operating system">
+                <button type="button" role="tab" class="cmd-tab" aria-selected="true" data-os="win">Windows</button>
+                <button type="button" role="tab" class="cmd-tab" aria-selected="false" data-os="nix">macOS · Linux</button>
+            </div>
+            <div class="cmd-line">
+                <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+                <code class="cmd-text" data-os="win">irm https://ocb2016.me/viktor-local/install.ps1 | iex</code>
+                <code class="cmd-text" data-os="nix" hidden>curl -fsSL https://ocb2016.me/viktor-local/install.sh | sh</code>
+                <button type="button" class="cmd-copy">Copy</button>
+            </div>
+        </div>
+
+        <ol class="steps">
+            <li><b>Run it in the folder Viktor should work in.</b> It prints one URL.</li>
+            <li><b>In Viktor open Add Custom Integration → MCP Server</b> and paste that URL.</li>
+        </ol>
+
+        <dl class="notes">
+            <div><dt>Next time</dt><dd><code>viktor-local C:\games</code></dd></div>
+            <div><dt>Update</dt><dd><code>viktor-local update</code></dd></div>
+        </dl>
+    </section>
+
+    <footer class="foot">
+        <span>by <a href="https://ocb2016.me">eq</a></span>
+        <span>for Valency Labs</span>
+        <a href="https://github.com/npukolno/npocmu.tech">source</a>
+    </footer>
+</div>
+<script>
+document.querySelectorAll("[data-cmd]").forEach(function (box) {
+    var tabs = box.querySelectorAll(".cmd-tab"), lines = box.querySelectorAll(".cmd-text"), copy = box.querySelector(".cmd-copy");
+    function show(os) {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.os === os)); });
+        lines.forEach(function (l) { l.hidden = l.dataset.os !== os; });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.os); }); });
+    if (!/Win/.test(navigator.platform || navigator.userAgent)) show("nix");
+    copy.addEventListener("click", function () {
+        var text = box.querySelector(".cmd-text:not([hidden])").textContent;
+        navigator.clipboard.writeText(text).then(function () {
+            copy.textContent = "Copied"; copy.classList.add("done");
+            setTimeout(function () { copy.textContent = "Copy"; copy.classList.remove("done"); }, 1600);
+        });
+    });
+});
+</script>
+</body>
+</html>
